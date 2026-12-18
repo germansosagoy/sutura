@@ -1,0 +1,37 @@
+# Nivel 1 — verificación rápida (plan v3.2, "Niveles de prueba"): bloqueante en cada push a main
+# y en cada pull request. Los niveles 2 (extendido) y 3 (caos manual) llegan en hitos posteriores.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nivel-1:
+    name: Nivel 1 — verificación rápida
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Acciones fijadas por SHA de commit (la etiqueta queda como comentario).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Tipos
+        run: npm run typecheck
+      - name: Lint (incluye reglas de determinismo)
+        run: npm run lint
+      - name: Límites entre módulos
+        run: npm run boundaries
+      - name: Pruebas (incluye las autopruebas de los límites y del determinismo)
+        run: npm test

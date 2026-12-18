@@ -1,0 +1,50 @@
+# Infraestructura local de Sutura.
+#
+# Aislamiento respecto de otros proyectos de la máquina:
+# - Proyecto Compose con nombre fijo `sutura`: contenedores, red y volúmenes llevan ese prefijo
+#   y la etiqueta com.docker.compose.project=sutura.
+# - Puertos de host poco comunes y publicados solo en 127.0.0.1 (no en la red local).
+# - Para limpiar, usar `docker compose down` desde esta carpeta: solo afecta al proyecto `sutura`.
+#
+# Las credenciales son de desarrollo local, no secretas; se pueden cambiar con un `.env`
+# (ver .env.example).
+
+name: sutura
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: ${SUTURA_PG_USER:-sutura}
+      POSTGRES_PASSWORD: ${SUTURA_PG_PASSWORD:-sutura_local_only}
+      POSTGRES_DB: ${SUTURA_PG_DB:-sutura}
+    ports:
+      - "127.0.0.1:${SUTURA_PG_PORT:-55432}:5432"
+    volumes:
+      # Desde PostgreSQL 18 el volumen se monta en /var/lib/postgresql (PGDATA vive debajo).
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Sistema externo FHIR R4 al que publica el motor, y validador ($validate) de lo que genera.
+  # Usa la base H2 interna de la imagen: su estado es descartable, como el de cualquier sistema
+  # externo simulado.
+  hapi:
+    image: hapiproject/hapi:v9.0.0-1
+    environment:
+      SPRING_APPLICATION_JSON: '{"hapi":{"fhir":{"fhir_version":"R4"}}}'
+    ports:
+      - "127.0.0.1:${SUTURA_HAPI_PORT:-58080}:8080"
+
+  # Fallas de red reales (latencia, cortes, fragmentación TCP). Los proxies se definen en M4;
+  # por ahora solo se expone la API de control.
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.13.0
+    ports:
+      - "127.0.0.1:${SUTURA_TOXIPROXY_PORT:-58474}:8474"
+
+volumes:
+  pgdata:
