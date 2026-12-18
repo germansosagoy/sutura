@@ -20,4 +20,4 @@ estado y obligaría a coordinar dos sistemas sin transacciones distribuidas.
 - La aceptación, el procesamiento y la salida comparten transacciones: no hay ventanas entre
   dos sistemas.
 - La capacidad queda acotada por PostgreSQL. Es suficiente y honesto para el alcance del proyecto.
-- El diseño detallado está en el plan v3.2, secciones "Activación y FIFO" e "Intentos".
+- El diseño detallado se especifica en [garantías de entrega](../spec/garantias-de-entrega.md).

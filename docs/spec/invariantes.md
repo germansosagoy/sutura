@@ -1,6 +1,6 @@
 # Invariantes
 
-> **Pendiente:** lo redacta el autor. Referencia: [plan v3.2](../plan-v3.2.md), sección «Escenarios».
+> **Pendiente:** lo redacta el autor.
 
 ## Invariantes externas (observables por cualquier integrador)
 

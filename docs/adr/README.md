@@ -1,7 +1,7 @@
 # Decisiones de arquitectura (ADR)
 
 Cada ADR registra una decisión, su contexto y sus consecuencias. Los marcados como **Propuesto**
-son borradores redactados con asistencia de IA a partir del plan v3.2. Pasan a **Aceptado**
+son borradores redactados con asistencia de IA a partir del diseño acordado. Pasan a **Aceptado**
 cuando el autor los revisa.
 
 | # | Decisión | Estado |

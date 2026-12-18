@@ -1,6 +1,6 @@
 # Claves naturales
 
-> **Pendiente:** lo redacta el autor. Referencia: [plan v3.2](../plan-v3.2.md), sección «Claves naturales».
+> **Pendiente:** lo redacta el autor.
 
 ## Mensaje
 

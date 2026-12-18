@@ -1,6 +1,6 @@
 # Semántica de estados
 
-> **Pendiente:** lo redacta el autor. Referencia: [plan v3.2](../plan-v3.2.md), sección «Semántica de estados».
+> **Pendiente:** lo redacta el autor.
 
 ## Principios y clave de orden temporal
 

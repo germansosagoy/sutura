@@ -1,7 +1,7 @@
 // Configuración de ESLint.
 //
 // Además de las reglas recomendadas, este archivo aplica las reglas de determinismo y pureza
-// del plan: los módulos `hl7v2`, `mllp` y `core` no pueden leer el reloj, generar aleatoriedad,
+// del proyecto: los módulos `hl7v2`, `mllp` y `core` no pueden leer el reloj, generar aleatoriedad,
 // usar timers ni importar APIs de Node. Tiempo, IDs y aleatoriedad entran por puertos
 // (Clock, IdGenerator, Random); E/S solo por adaptadores.
 // La prueba test/guards/determinism.test.ts verifica que estas reglas fallen cuando deben.

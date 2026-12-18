@@ -1,6 +1,6 @@
 # Fuentes HL7, FHIR y Node.js verificadas
 
-Registro de las fuentes oficiales contra las que se verificaron las decisiones del plan v3.2.
+Registro de las fuentes oficiales contra las que se verificaron las decisiones de diseño de Sutura.
 Es una referencia, no una especificación: las reglas de Sutura viven en [`docs/spec/`](../spec/).
 
 ## Tablas HL7 v2 (HL7 Terminology)
@@ -12,7 +12,7 @@ Es una referencia, no una especificación: las reglas de Sutura viven en [`docs/
 | 0038 Order Status | ORC-5 | [JSON vigente](https://terminology.hl7.org/CodeSystem-v2-0038.json) · [HTML 6.0.2](https://terminology.hl7.org/6.0.2/CodeSystem-v2-0038.html) |
 | 0119 Order Control | ORC-1 | [JSON vigente](https://terminology.hl7.org/CodeSystem-v2-0119.json) · [HTML 6.0.2](https://terminology.hl7.org/6.0.2/CodeSystem-v2-0119.html) |
 
-- **2026-12-18 (plan v3.2):** se leyeron las páginas HTML de la edición 6.0.2, porque las de la
+- **2026-12-18 (diseño inicial):** se leyeron las páginas HTML de la edición 6.0.2, porque las de la
   edición vigente solo mostraban un aviso de redirección.
 - **2026-12-18 (revalidación de M0):** se leyeron los recursos JSON vigentes (CodeSystem versión
   3.0.0, fecha 2019-12-01). **No hay diferencias** de códigos ni de significados respecto de la

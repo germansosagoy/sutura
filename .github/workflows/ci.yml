@@ -1,4 +1,4 @@
-# Nivel 1 — verificación rápida (plan v3.2, "Niveles de prueba"): bloqueante en cada push a main
+# Nivel 1 — verificación rápida: bloqueante en cada push a main
 # y en cada pull request. Los niveles 2 (extendido) y 3 (caos manual) llegan en hitos posteriores.
 name: CI
 

@@ -1,6 +1,6 @@
 # Garantías de entrega
 
-> **Pendiente:** lo redacta el autor. Referencia: [plan v3.2](../plan-v3.2.md), secciones «Idempotencia: dos planos», «Activación y FIFO» e «Intentos, caídas y transacciones abortadas».
+> **Pendiente:** lo redacta el autor.
 
 ## Términos: aceptado, procesado, entregado
 
