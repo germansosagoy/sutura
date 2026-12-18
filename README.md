@@ -7,7 +7,7 @@ caídas del proceso, sistemas externos caídos) y comprobar las invariantes.
 
 > **Estado: M0 — base del proyecto.** Están listos el repositorio, los límites entre módulos
 > verificados, las reglas de determinismo y la infraestructura local. El flujo clínico de punta
-> a punta llega en M1. Ver el [plan v3.2](docs/plan-v3.2.md).
+> a punta llega en M1.
 
 Todos los datos del proyecto son **sintéticos**. Nunca se usan datos reales de pacientes.
 
@@ -74,7 +74,6 @@ ante una violación (`test/guards/`).
 
 ## Documentación
 
-- [Plan v3.2](docs/plan-v3.2.md): alcance, arquitectura, semántica y roadmap.
 - [Decisiones de arquitectura (ADR)](docs/adr/).
 - [Especificaciones](docs/spec/): garantías, estados, claves naturales, invariantes y compatibilidad HL7.
 - [Uso de IA en el desarrollo](docs/ai-usage.md).

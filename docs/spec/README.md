@@ -2,7 +2,6 @@
 
 Contra estas especificaciones se implementa y se prueba el motor. **Las redacta el autor, a
 mano** (ver [uso de IA](../ai-usage.md)). La IA solo dejó la estructura de cada archivo.
-Referencia de partida: [plan v3.2](../plan-v3.2.md).
 
 | Archivo | Contenido | Estado |
 |---|---|---|

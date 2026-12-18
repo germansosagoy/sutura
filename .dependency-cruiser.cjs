@@ -1,4 +1,4 @@
-// Límites entre módulos de Sutura (plan v3.2, sección "Arquitectura").
+// Límites entre módulos de Sutura.
 //
 // Las rutas usan el prefijo `(^|/)src/` para que las mismas reglas se apliquen tanto al código
 // real como a los fixtures de test/fixtures/boundaries, que demuestran que cada regla falla
